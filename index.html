@@ -1408,7 +1408,7 @@ $('bkx').addEventListener('click',function(){save();var d=localStorage.getItem(K
 if(!d){m.textContent='Non c’è ancora nulla da salvare.';return}
 var data=JSON.stringify({app:'giardino-incantato',v:1,data:JSON.parse(d)});
 if(dl){dl.save({filename:name,data:data}).then(function(){m.textContent='Copia salvata: '+name},function(){m.textContent='Salvataggio non riuscito o annullato.'});return}
-var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent='Copia salvata nei Download: '+name});
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click();m.textContent='Copia salvata nei Download: '+name});
 $('bki').addEventListener('click',function(){f.value='';f.click()});
 f.addEventListener('change',function(){var file=f.files[0];if(!file)return;y.hidden=true;pending=null;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=='giardino-incantato'||!o.data||!Array.isArray(o.data.tasks))throw 0;pending=o.data;m.textContent='File valido: '+(o.data.total||0)+' punti. Vuoi importarlo?';y.hidden=false}catch(e){m.textContent='Questo file non è una copia del Giardino.'}};r.readAsText(file)});
 y.addEventListener('click',function(){if(!pending)return;try{localStorage.setItem(KEY,JSON.stringify(pending));localStorage.setItem(KEY+'-fix1','1');imported=true;location.reload()}catch(e){m.textContent='Importazione non riuscita.'}})})();
@@ -1430,7 +1430,7 @@ function histDemo(){var fs={},fb={study:{},draw:{}},y,m,d;for(y=2025;y<=2026;y++
 $('hmb').addEventListener('click',function(e){var b=e.target.closest('.hr');if(b&&b.dataset.m&&!HDEMO){$('hm').classList.remove('on');showSummary(b.dataset.m,true)}});
 $('hist').addEventListener('click',function(){A();openHist()});
 $('tzb').addEventListener('click',function(){A();HDEMO=false;openMod('Zona test','');TZ.hidden=false;$('hmb').appendChild(TZ)});
-TZ.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.id!=='fy')$('hm').classList.remove('on')},true);
+TZ.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.id!=='fy'&&b.id.indexOf('bk')!==0)$('hm').classList.remove('on')},true);
 /* ===== Zona test ===== */
 [['Obiettivo importante: intro e Believix',function(){prePlay(20,'Hai raggiunto un traguardo importante!')}],['Costanza: animazione Believix (+3 punti)',function(){belPlay(3,'')}],['Costanza: penalità giornaliera −2 punti',function(){costPenDlg(2,['lo studio'],false)}],['Costanza: penalità giornaliera −4 punti',function(){costPenDlg(4,['lo studio','il disegno'],false)}],['Fiore dorato: attivato da me',function(){playGold('manual')}],['Fiore dorato: 15 punti in un giorno',function(){playGold('auto')}],['Storico (esempio)',histDemo]].forEach(function(q){var b=document.createElement('button');b.type='button';b.className='ghost sm';b.textContent=q[0];b.addEventListener('click',function(){A();q[1]()});$('tb').appendChild(b)});
 if(!hb.study)hb.study={};if(!hb.draw)hb.draw={};
