@@ -51,6 +51,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:8px 10px 8px 8px;animation:in .4s cubic-bezier(.3,1.5,.5,1);transition:border-color .3s,box-shadow .3s}
 li.old{animation:none}
+/* riga compatta: pulsanti piccoli accanto al testo */
+li:has(>.del){gap:4px;padding:5px 4px 5px 2px}li:has(>.del)>.txt,li:has(>.del)>.eit{flex:1;min-width:0;font-size:16px;line-height:1.25}li:has(>.del)>.gr{width:16px;min-width:0;padding:0}li:has(>.del)>.chk{width:38px;height:38px;min-width:0;flex:none;padding:0;margin-right:4px}li:has(>.del)>.chk svg{width:100%;height:100%}li:has(>.del)>.dd,li:has(>.del)>.ed,li:has(>.del)>.del,li:has(>.del)>.go{width:26px;min-width:0;flex:none;padding-left:0;padding-right:0}
+#list>li:has(>.del){padding:9px 6px 9px 7px;gap:5px}#list>li:has(>.del)>.txt,#list>li:has(>.del)>.eit{font-size:17.5px}#list>li:has(>.del)>.chk{width:43px;height:43px}
 li.next{border-color:var(--rose);box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 22%,transparent)}
 li.done{border-color:color-mix(in srgb,var(--rose) 55%,var(--line))}
 @keyframes in{from{transform:scale(.9) translateY(8px);opacity:0}to{transform:none;opacity:1}}
@@ -59,7 +62,7 @@ li.done{border-color:color-mix(in srgb,var(--rose) 55%,var(--line))}
 .bud{transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center}
 .bloom{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-120deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
 li.done .bloom{transform:none}li.done .bud{opacity:0;transform:scale(.4)}
-.txt{flex:1;min-width:0;font-size:18px;font-weight:700;overflow-wrap:anywhere;transition:color .3s}
+.txt{flex:1;min-width:0;font-size:18px;font-weight:700;overflow-wrap:break-word;word-break:normal;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:9 4 4;transition:color .3s}
 li.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--rose)}
 .del{flex:none;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;width:38px;height:38px;border-radius:50%;cursor:pointer}
 .del:hover{background:var(--line)}
@@ -1178,7 +1181,7 @@ clearTimeout(gfT);gfT=setTimeout(function(){e.classList.remove('on')},r==='auto'
 $('gfx').addEventListener('click',function(){$('gfx').classList.remove('on')});
 function updGf(){var u=gf.indexOf(dk())>=0;$('gfb').classList.toggle('on',u);$('gfc').textContent=u?'1/1':'0/1'}
 function goldAward(r){var k=dk();if(gf.indexOf(k)>=0)return false;gf.push(k);var b=lv();holdScore();freeLater(800);total+=2;addSt(k,2,0);save();render();updGf();playGold(r);if(lv()>b)setTimeout(levelUp,5800);return true}
-$('gfb').addEventListener('click',function(){A();if(gf.indexOf(dk())>=0)dlg('Il fiore dorato è già sbocciato oggi. Ne puoi avere uno al giorno.');else dlg('Ritieni di essere stata particolarmente brava oggi?','Sì!',function(){goldAward('manual')},null,null,'No, scherzavo',GFI)});
+$('gfb').addEventListener('click',function(){A();if(gf.indexOf(dk())>=0)dlg('Il fiore dorato è già sbocciato oggi. Ne puoi avere uno al giorno.',null,null,null,null,null,GFI);else dlg('Ritieni di essere stata particolarmente brava oggi?','Sì!',function(){goldAward('manual')},null,null,'No, scherzavo',GFI)});
 /* ===== Farfalla magica (costanza) ===== */
 /* ===== Costanza: studio e disegno ===== */
 var HN={study:'Studio',draw:'Disegno'},HV={study:'Studiare',draw:'Disegnare'},DN=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
